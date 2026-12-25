@@ -15,3 +15,7 @@ env/
 # Mac/Windows
 .DS_Store
 Thumbs.db
+# Firebase / Jupyter / logs
+.firebase/
+.ipynb_checkpoints/
+*.log
