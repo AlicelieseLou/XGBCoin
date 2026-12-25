@@ -4,7 +4,6 @@ from fastapi.middleware.cors import CORSMiddleware
 import httpx
 import pandas as pd
 import pandas_ta as ta
-import random
 import os
 import math
 import pickle
@@ -213,6 +212,10 @@ pred_cache = {
 async def read_root():
     return {"message": "XGBCoin API is running"}
 
+@app.get("/health")
+async def health_check():
+    return {"status": "ok", "model_loaded": xgb_model is not None and bool(xgb_features)}
+
 @app.get("/api/history")
 async def get_history(interval: str = "1m"):
     valid_intervals = ["1m", "3m", "5m", "15m", "30m", "1h", "2h", "4h", "6h", "8h", "12h", "1d", "3d", "1w", "1M"]
@@ -313,20 +316,8 @@ async def get_prediction():
         return pred_cache["response"]
         
     if xgb_model is None or not xgb_features:
-        naik_prob = round(random.uniform(45.0, 55.0), 1)
-        turun_prob = round(100.0 - naik_prob, 1)
+        raise HTTPException(status_code=503, detail="Prediction model is unavailable")
         
-        pred_cache = {"hour": current_hour, "naik": naik_prob, "turun": turun_prob, "history": []}
-        return {
-            "current": {
-                "naik": naik_prob, 
-                "turun": turun_prob, 
-                "target_time": target_str, 
-                "target_timestamp": target_timestamp
-            },
-            "history": []
-        }
-
     url = "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1h&limit=500"
     headers = {"User-Agent": "Mozilla/5.0"}
     async with httpx.AsyncClient(timeout=30.0, headers=headers) as client:
