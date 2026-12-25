@@ -1,223 +1,175 @@
 <div align="center">
 
-<img src="frontend/public/logo.png" alt="XGBCoin Logo" width="120">
+<img src="frontend/public/logo.png" alt="XGBCoin logo" width="120" />
 
-# XGBCoin
+# 📈 XGBCoin
 
-### Real-Time Bitcoin Price Direction Prediction using XGBoost
+### Real-time Bitcoin price direction prediction for the next hour
 
-A web-based machine learning application for predicting the direction of Bitcoin price movement using real-time market data, technical indicators, and the XGBoost classification algorithm.
+An XGBoost model reads 30 technical indicators and predicts whether Bitcoin is likely to move **Bullish** or **Bearish** in the next hour — served by a FastAPI backend and shown on a live dashboard.
 
-<!-- Replace with your deployed URL -->
-**🌐 Live Demo:** https://xgbcoin-live.web.app
+![Python](https://img.shields.io/badge/Python-3.10-3776AB?style=flat-square&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-backend-009688?style=flat-square&logo=fastapi&logoColor=white)
+![XGBoost](https://img.shields.io/badge/XGBoost-classifier-EC6E33?style=flat-square)
+![Firebase](https://img.shields.io/badge/Firebase-Hosting-FFCA28?style=flat-square&logo=firebase&logoColor=black)
+![Hugging Face](https://img.shields.io/badge/Hugging%20Face-Spaces-FFD21E?style=flat-square&logo=huggingface&logoColor=black)
 
-<br>
-
-![Python](https://img.shields.io/badge/Python-3.9+-3776AB?logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
-![XGBoost](https://img.shields.io/badge/XGBoost-Machine%20Learning-orange)
-![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-7952B3?logo=bootstrap&logoColor=white)
-![Firebase](https://img.shields.io/badge/Firebase-Hosting-FFCA28?logo=firebase&logoColor=black)
+**🌐 [Live Demo](https://xgbcoin-live.web.app/)** · **⚙️ [Backend API](https://alicelieselou-xgbcoin-api.hf.space/)**
 
 </div>
 
 ---
 
-# 📖 Overview
+## ✨ Features
 
-**XGBCoin** is a web-based application developed to predict the **direction of Bitcoin price movement** for the next one-hour period using the **XGBoost machine learning algorithm**.
+- **🔮 Next-Hour Direction Prediction** — Bullish/Bearish probabilities for Bitcoin's next 1-hour candle, updated from live market data.
+- **📊 30 Technical Indicators** — RSI, MACD, Stochastic, ADX, CCI, Williams %R, ATR, Bollinger Bands, EMA/SMA, Ichimoku, OBV, MFI, VWAP, and more, computed with pandas-ta.
+- **🕯️ Live Dashboard** — Candlestick chart (TradingView Lightweight Charts), current price, indicator values, and prediction history in one view.
+- **⚡ FastAPI Backend** — A lightweight Python API that loads the trained XGBoost model and serves predictions as JSON.
+- **☁️ Fully Deployed** — Frontend on Firebase Hosting, backend containerized with Docker on Hugging Face Spaces.
 
-The application automatically retrieves market data from **Coinbase API**, calculates **30 technical indicators**, and generates probabilistic predictions indicating whether Bitcoin is more likely to move upward or downward.
-
-Besides prediction, XGBCoin provides an interactive dashboard and technical indicators in real time.
-
----
-
-# ✨ Features
-
-- 🧠 **XGBoost Prediction Model**
-  - Predicts Bitcoin price direction using a trained XGBoost classifier.
-
-- 📊 **30 Technical Indicators**
-  - Automatically calculates technical indicators used as model features.
-
-- ⚡ **Real-Time Market Data**
-  - Retrieves live Bitcoin market data from Coinbase API.
-
-- 📈 **Interactive Candlestick Chart**
-  - Built with TradingView Lightweight Charts.
-
-- 📉 **Probability-Based Prediction**
-  - Displays Bullish and Bearish probabilities instead of deterministic predictions.
-
-- 🔄 **Automatic Prediction Update**
-  - Refreshes predictions whenever new market data becomes available.
-
-- 💾 **Persistent User Preferences**
-  - Saves chart settings locally using browser storage.
-
-- 📱 **Responsive Interface**
-  - Optimized for desktop and mobile devices.
-
----
-
-# ⚙️ System Architecture
-
-```
-Coinbase API
-      │
-      ▼
- Historical Market Data
-      │
-      ▼
-Technical Indicators (30 Features)
-      │
-      ▼
-Trained XGBoost Model
-      │
-      ▼
-Prediction API (FastAPI)
-      │
-      ▼
-Interactive Web Dashboard
-```
-
----
-
-# 📊 Prediction Workflow
-
-1. Retrieve historical Bitcoin market data from Coinbase API.
-2. Calculate 30 technical indicators.
-3. Prepare feature vectors.
-4. Perform inference using the trained XGBoost model.
-5. Generate prediction probabilities.
-6. Display results on the web dashboard.
-
----
-
-# 🛠 Technology Stack
-
-| Layer | Technology |
-|--------|------------|
-| Backend | Python, FastAPI, Uvicorn |
-| Machine Learning | XGBoost, Pandas, NumPy, Joblib |
-| Frontend | HTML5, CSS3, JavaScript (ES6), Bootstrap 5 |
-| Charts | TradingView Lightweight Charts |
-| Data Source | Coinbase API |
-| Deployment | Firebase Hosting |
-
----
-
-# 📂 Project Structure
+## 🔄 How It Works
 
 ```text
-xgbcoin/
-│
+Training (notebook)                          Serving (live)
+───────────────────                          ──────────────
+Coinbase BTC-USD hourly candles              Binance Vision BTCUSDT data
+        │                                            │
+        ▼                                            ▼
+Feature engineering:                         30 technical indicators
+30 technical indicators                              │
+        │                                            ▼
+        ▼                                    XGBoost model (.pkl)
+XGBoost classifier                                   │
+        │                                            ▼
+        └────► model + feature columns ────► Bullish / Bearish probability
+                                                     │
+                                                     ▼
+                                             Dashboard (Firebase)
+```
+
+## 🧠 Model Information
+
+| Item | Detail |
+| :--- | :--- |
+| Algorithm | XGBoost classifier |
+| Task | Binary classification: next-1-hour BTC direction (Bullish / Bearish) |
+| Training data | ~25,000 hourly BTC-USD candles from Coinbase |
+| Features | 30 technical indicators |
+| Training notebook | [`notebook/XGBoost_v3_0_Mod.ipynb`](notebook/XGBoost_v3_0_Mod.ipynb) |
+
+### Recorded evaluation (from the training notebook)
+
+| Metric | Score |
+| :--- | :--- |
+| Accuracy | 0.7279 |
+| Precision | ~0.61 |
+| Recall | ~0.70 |
+| Macro F1 | ~0.71 |
+| Test set size | 4,961 samples |
+
+> These figures are the results recorded in the training notebook's test-set evaluation. They describe historical backtest performance, not a guarantee of live prediction accuracy.
+
+## 🔌 API Endpoints
+
+Base URL (production): `https://alicelieselou-xgbcoin-api.hf.space`
+
+| Method | Endpoint | Description |
+| :--- | :--- | :--- |
+| `GET` | `/` | API root / status |
+| `GET` | `/health` | Health check |
+| `GET` | `/api/predict` | Latest next-hour direction prediction with probabilities |
+| `GET` | `/api/history` | Recent prediction history |
+
+## 🛠️ Tech Stack
+
+| Layer | Technology |
+| :--- | :--- |
+| Machine Learning | XGBoost, scikit-learn, pandas, NumPy |
+| Indicators | pandas-ta-classic |
+| Backend | FastAPI + Uvicorn (Python 3.10, Docker) |
+| Frontend | HTML, CSS, JavaScript, Bootstrap 5.3.3 |
+| Charts | TradingView Lightweight Charts 3.8.0 |
+| Hosting | Firebase Hosting (frontend) · Hugging Face Spaces (backend) |
+| Market Data | Coinbase (training) · Binance Vision (live inference) |
+
+## 🗂️ Project Structure
+
+```text
+XGBCoin/
 ├── backend/
 │   ├── app/
-│   │   ├── main.py
-│   │   ├── model/
-│   │
-│   ├── run.py
+│   │   ├── main.py               # FastAPI app: /, /health, /api/predict, /api/history
+│   │   └── model/                # Trained XGBoost model + feature columns (.pkl)
+│   ├── Dockerfile                # Python 3.10, Uvicorn on port 7860 (HF Spaces)
 │   ├── requirements.txt
-│   └── Dockerfile
-│
+│   └── run.py                    # Local backend runner
 ├── frontend/
-│   ├── css/
-│   ├── js/
-│   ├── public/
-│   ├── 404.html
-│   └── index.html
-│
+│   ├── index.html                # Dashboard page
+│   ├── css/style.css
+│   ├── js/chart.js               # Chart, indicators, API calls
+│   └── public/logo.png
 ├── notebook/
-│   └── XGBoost_v3_0_Mod.ipynb
-│
-├── firebase.json
+│   └── XGBoost_v3_0_Mod.ipynb    # Data prep, training, evaluation
+├── firebase.json                 # Firebase Hosting config (public: frontend/)
 └── README.md
 ```
 
----
+## 🚀 Getting Started
 
-# 🚀 Installation
+### Prerequisites
 
-## Clone Repository
+- Python 3.10+ and pip
+
+### 1. Clone and install
 
 ```bash
 git clone https://github.com/AlicelieseLou/XGBCoin.git
-cd xgbcoin
+cd XGBCoin
+pip install -r backend/requirements.txt
 ```
 
----
-
-## Backend
+### 2. Run the backend
 
 ```bash
-cd backend
-
-python -m venv venv
-
-# Windows
-venv\Scripts\activate
-
-# Linux/macOS
-source venv/bin/activate
-
-pip install -r requirements.txt
-
-uvicorn app.main:app --reload
+python backend/run.py
 ```
 
-Backend runs on:
+The API runs locally at `http://127.0.0.1:8000` — try `http://127.0.0.1:8000/health`.
 
-```
-http://127.0.0.1:8000
-```
-
----
-
-## Frontend
+### 3. Run the frontend
 
 ```bash
-cd frontend
-
-python -m http.server 5500
+python -m http.server 5500 --directory frontend
 ```
 
-Open:
+Open `http://localhost:5500`.
 
-```
-http://127.0.0.1:5500
-```
+> **Note:** `frontend/js/chart.js` currently points to the deployed production API on Hugging Face Spaces, so the local frontend shows live production predictions out of the box. To test against your local backend instead, change the API base URL in `chart.js` to `http://127.0.0.1:8000`.
 
----
+### Retrain the model
 
-# 📈 Model Information
+Open [`notebook/XGBoost_v3_0_Mod.ipynb`](notebook/XGBoost_v3_0_Mod.ipynb) and run it end to end — it covers data collection, feature engineering, training, and evaluation, and exports the model files used by the backend.
 
-| Item | Description |
-|------|-------------|
-| Algorithm | XGBoost Classifier |
-| Target | Bitcoin Price Direction |
-| Prediction Horizon | Next 1 Hour |
-| Data Source | Coinbase API |
-| Features | 30 Technical Indicators |
+## 🔭 Future Improvements
 
----
+- Pin dependency versions in `requirements.txt` for reproducible deployments
+- Align training and inference data sources (currently Coinbase vs. Binance)
+- Add more algorithms/models for comparison (e.g. LightGBM, LSTM)
+- Backtesting dashboard with historical prediction performance
 
-# 🔮 Future Improvements
+## ⚠️ Disclaimer
 
-- Support additional cryptocurrencies
-- Model retraining pipeline
-- Hyperparameter optimization
-- Historical prediction backtesting
-- Prediction confidence visualization
-- Multi-timeframe forecasting
+XGBCoin is an **educational project**. Its predictions are statistical estimates based on historical patterns — they are **not financial advice** and cannot guarantee future prices. Cryptocurrency trading is highly volatile; never trade based solely on this tool. Always do your own research.
+
+## 📄 License
+
+For educational purposes.
 
 ---
 
 <div align="center">
 
-Made with ❤️ using
-
-**Python • FastAPI • XGBoost • Bootstrap • Firebase**
+Built by [Wilson Leonardo](https://github.com/AlicelieseLou) 🇮🇩
 
 </div>
