@@ -327,15 +327,7 @@ async def get_prediction():
                 raise Exception("Failed to fetch klines")
             data = res.json()
         except Exception:
-            return {
-                "current": {
-                    "naik": pred_cache.get("naik", 50.0), 
-                    "turun": pred_cache.get("turun", 50.0), 
-                    "target_time": target_str, 
-                    "target_timestamp": target_timestamp
-                },
-                "history": pred_cache.get("history", [])
-            }
+            raise HTTPException(status_code=503, detail="Market data is unavailable")
             
     df = pd.DataFrame(data, columns=["time", "open", "high", "low", "close", "volume", "close_time", "qav", "num_trades", "taker_base", "taker_quote", "ignore"])
     df["time"] = pd.to_datetime(df["time"], unit="ms")
